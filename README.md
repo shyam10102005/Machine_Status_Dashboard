@@ -1,16 +1,26 @@
-# React + Vite
+# Enterprise-Grade Machine Status Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, highly performant React dashboard designed specifically for industrial manufacturing environments. Built following strict Product Requirements for a digital twin module, it cleanly visualizes 120 specialized machines mapped across multiple factory bays and cells prioritizing cognitive load reduction logic and alert fatigue mitigation.
 
-Currently, two official plugins are available:
+## Features
+- **Strict 3-Tier Hierarchy:** Visualizes exactly 3 Bays, 10 Cells per Bay, and 4 Machines per Cell using a smooth accordion interface.
+- **Exclusive Accordion Toggling:** Opening one Bay instantly closes the others to prevent interface sprawling ("alert fatigue").
+- **Performant Data Engine:** Employs the `useMemo` React Hook to generate 120-Node mock factory data once prior to initial paint, bypassing the standard `useEffect` double-rendering penalty.
+- **Micro-interactions:** Start/Stop machines with individual toggling functionality that retains individual states via a custom overrides state machine.
+- **Distance Accessibility:** Massive aesthetic fonts (`text-3xl`, `text-2xl`) and oversized responsive Grid layouts (`max-w-[120rem]`) ensure that factory-floor operators can accurately read statuses on tablets or overhead displays from a distance.
+- **Bento Grid Patterns:** Compact nested matrices ensure smooth peripheral scanning.
+- **WAI-ARIA Accessibility:** Full screen-reader tags natively mapped (`aria-expanded`, `aria-controls`), alongside rigorous `<button>` keyboard-focus outlines for strict compliance.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Technologies
+- **React (Vite Base)**
+- **Tailwind CSS v4 (Light Industrial Theme)**
 
-## React Compiler
+## Setup & Running Locally
+Clone the repository, install dependencies, and run the Vite environment:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Navigate to `http://localhost:5173/` in your browser.
